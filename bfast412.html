@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakfast for Twelve · Budapest · 23 July 2026</title>
+
+<!-- Leaflet (map) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<!-- Type -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#171513;
+    --ink-soft:#5A544B;
+    --paper:#EFEBE1;
+    --card:#FBFAF5;
+    --yolk:#F4B400;
+    --yolk-deep:#C98A00;
+    --danube:#16486B;
+    --danube-deep:#0E3350;
+    --paprika:#C2422B;
+    --go:#2E7D52;
+    --line:#DCD6C7;
+    --display:'Space Grotesk', system-ui, sans-serif;
+    --mono:'Space Mono', ui-monospace, 'Courier New', monospace;
+    --body:'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--body); font-size:16px; line-height:1.55;
+    padding:clamp(16px,3vw,40px);
+  }
+  .wrap{max-width:1080px; margin:0 auto}
+
+  a{color:var(--danube); text-decoration:none; border-bottom:1px solid rgba(22,72,107,.35)}
+  a:hover{border-bottom-color:var(--danube)}
+  a:focus-visible{outline:3px solid var(--yolk); outline-offset:2px; border-radius:2px}
+
+  /* ---------- Header: a transit board ---------- */
+  .board{
+    background:var(--ink); color:#F4F2EC; border-radius:14px;
+    padding:clamp(20px,3.5vw,34px); position:relative; overflow:hidden;
+    animation:rise .5s ease both;
+  }
+  .board:before{
+    content:""; position:absolute; inset:0 0 auto 0; height:6px;
+    background:repeating-linear-gradient(90deg,var(--yolk) 0 26px,var(--ink) 26px 34px);
+    opacity:.95;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--yolk); margin:10px 0 14px;
+  }
+  h1{
+    font-family:var(--display); font-weight:700; line-height:.98;
+    font-size:clamp(2.1rem,6.5vw,3.6rem); margin:0; letter-spacing:-.02em;
+  }
+  h1 em{font-style:normal; color:var(--yolk)}
+  .route{
+    margin-top:18px; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center;
+    font-family:var(--mono); font-size:.82rem; color:#D9D3C5;
+  }
+  .route .dot{color:var(--yolk)}
+  .pill{
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(244,180,0,.14); color:#F4F2EC; border:1px solid rgba(244,180,0,.4);
+    padding:3px 9px; border-radius:999px; font-size:.78rem;
+  }
+  .pill b{color:var(--yolk); font-weight:700}
+
+  .lede{
+    color:var(--ink-soft); font-size:.98rem; max-width:62ch;
+    margin:22px 2px 26px;
+  }
+  .lede strong{color:var(--ink); font-weight:600}
+
+  /* ---------- Section labels ---------- */
+  .sec-label{
+    display:flex; align-items:baseline; gap:12px; margin:34px 2px 14px;
+  }
+  .sec-label .num{
+    font-family:var(--mono); font-size:.78rem; color:var(--yolk-deep);
+    border:1px solid var(--line); border-radius:6px; padding:2px 7px; background:var(--card);
+  }
+  .sec-label h2{
+    font-family:var(--display); font-weight:600; font-size:1.15rem; margin:0; letter-spacing:-.01em;
+  }
+  .sec-label .hint{font-size:.82rem; color:var(--ink-soft); margin-left:auto}
+
+  /* ---------- Map ---------- */
+  #map{
+    height:clamp(360px,52vh,500px); width:100%;
+    border-radius:14px; border:1px solid var(--line);
+    background:#dfe3df; z-index:0;
+  }
+  .legend{
+    display:flex; flex-wrap:wrap; gap:10px 18px; margin:12px 2px 0;
+    font-size:.82rem; color:var(--ink-soft);
+  }
+  .legend span{display:inline-flex; align-items:center; gap:7px}
+  .key{width:13px; height:13px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+  .k-go{background:var(--go)} .k-near{background:var(--yolk)} .k-warn{background:var(--paprika)} .k-start{background:var(--ink)}
+
+  .pin{
+    width:30px; height:30px; border-radius:50% 50% 50% 2px; transform:rotate(45deg);
+    border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.4);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pin span{transform:rotate(-45deg); color:#fff; font-family:var(--mono); font-weight:700; font-size:.82rem}
+  .leaflet-popup-content{font-family:var(--body); margin:12px 14px; line-height:1.45}
+  .pop-name{font-family:var(--display); font-weight:600; font-size:1rem; display:block; margin-bottom:3px}
+  .pop-meta{font-family:var(--mono); font-size:.76rem; color:#444}
+  .pop-note{display:block; margin-top:6px; font-size:.82rem}
+
+  /* ---------- Table ---------- */
+  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--card)}
+  table{border-collapse:collapse; width:100%; min-width:860px; font-size:.9rem}
+  thead th{
+    font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ink-soft); text-align:left; padding:14px 14px; border-bottom:2px solid var(--ink);
+    white-space:nowrap; background:var(--card); position:sticky; top:0;
+  }
+  tbody tr{border-bottom:1px solid var(--line); cursor:pointer; transition:background .15s ease}
+  tbody tr:last-child{border-bottom:0}
+  tbody tr:hover, tbody tr:focus-visible{background:#FFF7DD; outline:none}
+  tbody tr.active{background:#FFF1C2}
+  td{padding:14px; vertical-align:top}
+
+  .rank{font-family:var(--mono); font-weight:700; color:#fff; width:26px; height:26px; border-radius:7px;
+        display:inline-flex; align-items:center; justify-content:center; font-size:.82rem}
+  .r-go{background:var(--go)} .r-near{background:var(--yolk-deep)} .r-warn{background:var(--paprika)}
+
+  .v-name{font-family:var(--display); font-weight:600; font-size:1rem; line-height:1.2; display:block}
+  .v-addr{color:var(--ink-soft); font-size:.82rem; display:block; margin-top:2px}
+  .v-link{font-family:var(--mono); font-size:.74rem; display:inline-block; margin-top:6px}
+
+  .mins{font-family:var(--mono); font-weight:700; background:var(--yolk); color:var(--ink);
+        padding:5px 9px; border-radius:7px; white-space:nowrap; display:inline-block; box-shadow:0 1px 0 var(--yolk-deep)}
+  .mins small{font-weight:400; font-size:.72em; opacity:.8}
+  .leg{display:block; margin-top:6px; font-size:.74rem; color:var(--ink-soft); max-width:20ch}
+
+  .rate{font-family:var(--mono); font-weight:700; font-size:.96rem}
+  .rate .ten{color:var(--ink-soft); font-weight:400; font-size:.78rem}
+  .rate .cnt{display:block; color:var(--ink-soft); font-weight:400; font-size:.74rem; margin-top:2px}
+
+  .price{font-family:var(--mono); font-weight:700; color:var(--danube)}
+  .price small{display:block; font-family:var(--body); font-weight:400; color:var(--ink-soft); font-size:.74rem; margin-top:3px; max-width:18ch}
+
+  .ss{font-family:var(--mono); font-size:.82rem; white-space:nowrap}
+  .ss b{font-size:1.05rem}
+  .ss .sw{color:var(--yolk-deep)} .ss .sa{color:var(--danube)}
+
+  .seat{font-size:.84rem; max-width:24ch}
+  .seat .tag{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono);
+             font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700; margin-bottom:4px}
+  .tag-go{color:var(--go)} .tag-near{color:var(--yolk-deep)} .tag-warn{color:var(--paprika)}
+  .tag:before{content:""; width:9px; height:9px; border-radius:50%}
+  .tag-go:before{background:var(--go)} .tag-near:before{background:var(--yolk)} .tag-warn:before{background:var(--paprika)}
+
+  /* ---------- Notes ---------- */
+  .notes{margin:30px 2px 8px; font-size:.84rem; color:var(--ink-soft); line-height:1.6; max-width:78ch}
+  .notes h3{font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+            color:var(--ink); margin:0 0 8px}
+  .notes p{margin:0 0 9px}
+  .notes b{color:var(--ink); font-weight:600}
+  footer{margin:26px 2px 0; font-family:var(--mono); font-size:.72rem; color:var(--ink-soft)}
+
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+    .leaflet-pane,.leaflet-marker-icon{transition:none !important}
+  }
+  @media (max-width:560px){
+    .sec-label .hint{display:none}
+    .lede{margin-bottom:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER / BOARD -->
+  <header class="board">
+    <div class="eyebrow">Budapest · Thu 23 July 2026 · 12 covers</div>
+    <h1>Breakfast for <em>Twelve</em></h1>
+    <div class="route">
+      <span class="pill">Start <b>Szüret utca</b></span>
+      <span class="dot">●</span>
+      <span>trams 17 / 61 / 27 / 960</span>
+      <span class="dot">●</span>
+      <span>via <b style="color:#F4B400">Móricz Zs. körtér</b> (~4 min)</span>
+      <span class="dot">●</span>
+      <span class="pill"><b>≤ 45 min</b> public transport</span>
+    </div>
+  </header>
+
+  <p class="lede">
+    Six breakfast / brunch spots that all clear <strong>4.6&#8202;/&#8202;5 on Google</strong>, carry a real
+    mix of sweet and savoury, and sit inside your 45-minute transit budget from Szüret utca. For a group of
+    twelve the deciding factor isn&rsquo;t rating &mdash; it&rsquo;s <strong>seating &amp; reservations</strong>,
+    so that&rsquo;s colour-coded below. Tap any row to find it on the map.
+  </p>
+
+  <!-- MAP -->
+  <div class="sec-label">
+    <span class="num">MAP</span>
+    <h2>Where they are</h2>
+    <span class="hint">tap a pin or a table row</span>
+  </div>
+  <div id="map"></div>
+  <div class="legend">
+    <span><i class="key k-start"></i> Start · Szüret utca</span>
+    <span><i class="key k-go"></i> Best for 12 (takes bookings)</span>
+    <span><i class="key k-near"></i> Closest · small room</span>
+    <span><i class="key k-warn"></i> Great food · seating tight</span>
+  </div>
+
+  <!-- TABLE -->
+  <div class="sec-label">
+    <span class="num">TBL</span>
+    <h2>The shortlist</h2>
+    <span class="hint">sweet&#8202;/&#8202;savoury counts are approximate</span>
+  </div>
+  <div class="table-scroll">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Venue</th>
+          <th>PT&nbsp;from&nbsp;Szüret&nbsp;u.</th>
+          <th>Rating&nbsp;(#)</th>
+          <th>Price</th>
+          <th>Sweet&nbsp;/&nbsp;Savoury</th>
+          <th>Seating for 12</th>
+        </tr>
+      </thead>
+      <tbody><!-- rows injected by script --></tbody>
+    </table>
+  </div>
+
+  <!-- NOTES -->
+  <div class="notes">
+    <h3>Worth knowing</h3>
+    <p><b>Transit times</b> are careful estimates built around the Móricz Zsigmond körtér interchange (tram 17/61 from Szüret utca, then tram 6/47/49/19/41 or metro M4). Confirm exact departures for the 23rd in the <b>BudapestGO</b> app, since tram frequencies vary by time of day.</p>
+    <p><b>Sweet / savoury counts</b> are order-of-magnitude figures from each venue&rsquo;s current online menu (several publish menus as images). All six are solidly balanced: savoury runs to eggs benedict variants, Hungarian breakfasts &amp; bundáskenyér, omelettes, avocado toast, sandwiches and bagels; sweet covers American pancakes, French toast, and pastries/cakes.</p>
+    <p><b>Ratings</b> are Google&rsquo;s 5-point scale (already above your 4.6 bar); the /10 figure in grey is the normalised equivalent. <b>Hours on Thu 23 July:</b> all open by ~8:00 except Stika (8:30). Cafe Brunch &amp; Nicaragua add a 15% service charge, Cosy 13%.</p>
+    <p><b>Recommendation for a confirmed party of 12:</b> a Cafe Brunch location (Rakpart or the Buda-side Lánchíd) or Stika &mdash; all take reservations. Nicaragua-Bartók is closest but tight; use its larger sibling <b>Nicaragua Grande</b> (Vámház krt. 12, ~20 min). Treat Blueberry and Cosy as fallbacks given their seating limits.</p>
+  </div>
+
+  <footer>Compiled 11 June 2026 · ratings &amp; coordinates via Google Places · map © OpenStreetMap contributors</footer>
+</div>
+
+<script>
+/* ---- Data ---- */
+const ORIGIN = { name:"Szüret utca", sub:"Start · trams 17 / 61 / 27 / 960", lat:47.4786, lng:19.0388 };
+
+const VENUES = [
+  { n:1, cls:"near",
+    name:"Nicaragua Cafe Brunch Bar", addr:"Bartók Béla út 21, 1114",
+    url:"https://nicaraguabudapest.hu/", linkText:"nicaraguabudapest.hu",
+    lat:47.4806505, lng:19.0516652,
+    mins:"~12", leg:"closest — tram 61 to Móricz +1 stop / walk",
+    rate:"4.8", ten:"9.6", cnt:"1,269",
+    price:"$$", priceNote:"~3,500–5,500 HUF / main",
+    sweet:4, sav:10,
+    tag:"Closest · small room", tagCls:"near",
+    seat:"Small room — reserve. Larger Nicaragua Grande (Vámház krt. 12, ~20 min) suits 12 better." },
+
+  { n:2, cls:"go",
+    name:"Cafe Brunch Budapest — Rakpart", addr:"Belgrád rkp. 18, 1056",
+    url:"https://www.cafebrunchbudapest.com/cafe-brunch-rakpart", linkText:"cafebrunchbudapest.com",
+    lat:47.489154, lng:19.0540065,
+    mins:"~22", leg:"tram 47/49 via Móricz to Fővám tér",
+    rate:"4.8", ten:"9.6", cnt:"654",
+    price:"$$–$$$", priceNote:"~3,950–6,600 HUF / main · +15% svc",
+    sweet:8, sav:20,
+    tag:"Best for 12", tagCls:"go",
+    seat:"Large, riverside; online group booking — strongest pick for twelve." },
+
+  { n:3, cls:"go",
+    name:"Cafe Brunch Budapest — Lánchíd", addr:"Lánchíd u. 7, 1013 (Buda)",
+    url:"https://www.cafebrunchbudapest.com/cafe-brunch-lanchid", linkText:"cafebrunchbudapest.com",
+    lat:47.4971475, lng:19.0409888,
+    mins:"~25", leg:"tram 19/41 along Buda bank to Clark Ádám tér",
+    rate:"4.9", ten:"9.8", cnt:"169",
+    price:"$$–$$$", priceNote:"~3,950–6,600 HUF / main · +15% svc",
+    sweet:8, sav:20,
+    tag:"Best for 12", tagCls:"go",
+    seat:"Newest branch, Buda side near the Chain Bridge; takes bookings." },
+
+  { n:4, cls:"go",
+    name:"Stika", addr:"Dob u. 46/a, 1072",
+    url:"https://stikabudapest.com/", linkText:"stikabudapest.com",
+    lat:47.5006885, lng:19.0637161,
+    mins:"~30", leg:"tram 6 via Móricz to Király u. + walk",
+    rate:"4.8", ten:"9.6", cnt:"9,363",
+    price:"$$$", priceNote:"~4,400–6,600 HUF / main",
+    sweet:5, sav:20,
+    tag:"Best for 12", tagCls:"go",
+    seat:"Reserve the 8–10am slot (up to 50% capacity). Widest selection; opens 8:30." },
+
+  { n:5, cls:"warn",
+    name:"Blueberry Brunch", addr:"Hercegprímás u. 17, 1051",
+    url:"https://www.blueberrybrunch.com/", linkText:"blueberrybrunch.com",
+    lat:47.50257, lng:19.0528987,
+    mins:"~30", leg:"tram 47/49 to Deák + walk",
+    rate:"4.8", ten:"9.6", cnt:"8,498",
+    price:"$$", priceNote:"~3,500–5,500 HUF / main",
+    sweet:5, sav:12,
+    tag:"Seating tight", tagCls:"warn",
+    seat:"Excellent but no reservations + long queues — risky for 12. Arrive ~8:00." },
+
+  { n:6, cls:"warn",
+    name:"Cosy Café", addr:"Szondi u. 11, 1067",
+    url:"https://cosycafe.hu/", linkText:"cosycafe.hu",
+    lat:47.5085239, lng:19.0606462,
+    mins:"~33", leg:"tram 6 via Móricz to Oktogon + walk",
+    rate:"4.8", ten:"9.6", cnt:"3,163",
+    price:"$$", priceNote:"~3,500–5,000 HUF / main · +13% svc",
+    sweet:5, sav:10,
+    tag:"Seating tight", tagCls:"warn",
+    seat:"Small — 12-seat terrace; only works for 12 if you book the whole terrace." }
+];
+
+const COLORS = { go:"#2E7D52", near:"#F4B400", warn:"#C2422B", start:"#171513" };
+
+/* ---- Build table ---- */
+const tbody = document.querySelector("#tbl tbody");
+VENUES.forEach((v, i) => {
+  const tr = document.createElement("tr");
+  tr.tabIndex = 0;
+  tr.dataset.idx = i;
+  tr.innerHTML = `
+    <td><span class="rank r-${v.cls}">${v.n}</span></td>
+    <td>
+      <span class="v-name">${v.name}</span>
+      <span class="v-addr">${v.addr}</span>
+      <a class="v-link" href="${v.url}" target="_blank" rel="noopener">${v.linkText} ↗</a>
+    </td>
+    <td><span class="mins">${v.mins}&nbsp;<small>min</small></span><span class="leg">${v.leg}</span></td>
+    <td><span class="rate">${v.rate}<span class="ten"> /5 · ${v.ten}/10</span><span class="cnt">${v.cnt} ratings</span></span></td>
+    <td><span class="price">${v.price}<small>${v.priceNote}</small></span></td>
+    <td><span class="ss"><span class="sw">♥&nbsp;<b>${v.sweet}</b></span>&nbsp;/&nbsp;<span class="sa"><b>${v.sav}</b>&nbsp;◍</span></span></td>
+    <td><span class="seat"><span class="tag tag-${v.tagCls}">${v.tag}</span>${v.seat}</span></td>`;
+  tr.addEventListener("click", () => focusVenue(i));
+  tr.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); focusVenue(i);} });
+  tbody.appendChild(tr);
+});
+
+/* ---- Build map ---- */
+let map, markers = [];
+
+function pinIcon(label, color){
+  return L.divIcon({
+    className:"", iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-26],
+    html:`<div class="pin" style="background:${color}"><span>${label}</span></div>`
+  });
+}
+
+function focusVenue(i){
+  document.querySelectorAll("#tbl tbody tr").forEach(r => r.classList.remove("active"));
+  const row = document.querySelector(`#tbl tbody tr[data-idx="${i}"]`);
+  if(row) row.classList.add("active");
+  if(map && markers[i]){
+    map.flyTo([VENUES[i].lat, VENUES[i].lng], 15, {duration:.6});
+    markers[i].openPopup();
+  }
+}
+
+function initMap(){
+  if(typeof L === "undefined"){
+    document.getElementById("map").innerHTML =
+      '<p style="font-family:var(--mono);padding:24px;color:#5A544B">Map needs an internet connection to load tiles.</p>';
+    return;
+  }
+  map = L.map("map", { scrollWheelZoom:false }).setView([47.491, 19.049], 13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom:19, attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // origin
+  const o = L.marker([ORIGIN.lat, ORIGIN.lng], { icon: pinIcon("S", COLORS.start) }).addTo(map);
+  o.bindPopup(`<span class="pop-name">${ORIGIN.name}</span><span class="pop-meta">${ORIGIN.sub}</span>`);
+
+  const bounds = [[ORIGIN.lat, ORIGIN.lng]];
+  VENUES.forEach((v, i) => {
+    const m = L.marker([v.lat, v.lng], { icon: pinIcon(v.n, COLORS[v.cls]) }).addTo(map);
+    m.bindPopup(
+      `<span class="pop-name">${v.n}. ${v.name}</span>`+
+      `<span class="pop-meta">${v.mins} min · ${v.rate}/5 (${v.cnt}) · ${v.price}</span>`+
+      `<span class="pop-note">Sweet ${v.sweet} / Savoury ${v.sav} · ${v.seat}</span>`+
+      `<span class="pop-note"><a href="${v.url}" target="_blank" rel="noopener">${v.linkText} ↗</a></span>`
+    );
+    m.on("click", () => {
+      document.querySelectorAll("#tbl tbody tr").forEach(r => r.classList.remove("active"));
+      document.querySelector(`#tbl tbody tr[data-idx="${i}"]`).classList.add("active");
+    });
+    markers[i] = m;
+    bounds.push([v.lat, v.lng]);
+  });
+
+  map.fitBounds(bounds, { padding:[40,40] });
+}
+
+if(document.readyState === "complete") initMap();
+else window.addEventListener("load", initMap);
+</script>
+</body>
+</html>
