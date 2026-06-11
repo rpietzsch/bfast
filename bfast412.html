@@ -108,7 +108,7 @@
   }
   .legend span{display:inline-flex; align-items:center; gap:7px}
   .key{width:13px; height:13px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-  .k-go{background:var(--go)} .k-near{background:var(--yolk)} .k-warn{background:var(--paprika)} .k-start{background:var(--ink)}
+  .k-go{background:var(--go)} .k-near{background:var(--yolk)} .k-warn{background:var(--paprika)} .k-ask{background:var(--danube)} .k-start{background:var(--ink)}
 
   .pin{
     width:30px; height:30px; border-radius:50% 50% 50% 2px; transform:rotate(45deg);
@@ -137,7 +137,7 @@
 
   .rank{font-family:var(--mono); font-weight:700; color:#fff; width:26px; height:26px; border-radius:7px;
         display:inline-flex; align-items:center; justify-content:center; font-size:.82rem}
-  .r-go{background:var(--go)} .r-near{background:var(--yolk-deep)} .r-warn{background:var(--paprika)}
+  .r-go{background:var(--go)} .r-near{background:var(--yolk-deep)} .r-warn{background:var(--paprika)} .r-ask{background:var(--danube)}
 
   .v-name{font-family:var(--display); font-weight:600; font-size:1rem; line-height:1.2; display:block}
   .v-addr{color:var(--ink-soft); font-size:.82rem; display:block; margin-top:2px}
@@ -162,9 +162,9 @@
   .seat{font-size:.84rem; max-width:24ch}
   .seat .tag{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono);
              font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700; margin-bottom:4px}
-  .tag-go{color:var(--go)} .tag-near{color:var(--yolk-deep)} .tag-warn{color:var(--paprika)}
+  .tag-go{color:var(--go)} .tag-near{color:var(--yolk-deep)} .tag-warn{color:var(--paprika)} .tag-ask{color:var(--danube)}
   .tag:before{content:""; width:9px; height:9px; border-radius:50%}
-  .tag-go:before{background:var(--go)} .tag-near:before{background:var(--yolk)} .tag-warn:before{background:var(--paprika)}
+  .tag-go:before{background:var(--go)} .tag-near:before{background:var(--yolk)} .tag-warn:before{background:var(--paprika)} .tag-ask:before{background:var(--danube)}
 
   /* ---------- Notes ---------- */
   .notes{margin:30px 2px 8px; font-size:.84rem; color:var(--ink-soft); line-height:1.6; max-width:78ch}
@@ -204,10 +204,12 @@
   </header>
 
   <p class="lede">
-    Six breakfast / brunch spots that all clear <strong>4.6&#8202;/&#8202;5 on Google</strong>, carry a real
-    mix of sweet and savoury, and sit inside your 45-minute transit budget from Szüret utca. For a group of
-    twelve the deciding factor isn&rsquo;t rating &mdash; it&rsquo;s <strong>seating &amp; reservations</strong>,
-    so that&rsquo;s colour-coded below. Tap any row to find it on the map.
+    <strong>Eleven</strong> breakfast / brunch spots &mdash; the original Buda-side shortlist plus fresh
+    scouting suggestions &mdash; all rated about <strong>4.6&#8202;/&#8202;5 or better</strong> (Google where it
+    exists, otherwise TripAdvisor; any mixed-source scores are flagged), carrying a real mix of sweet and savoury
+    and sitting inside your 45-minute transit budget from Szüret utca. For a group of twelve the deciding factor
+    isn&rsquo;t rating &mdash; it&rsquo;s <strong>seating &amp; reservations</strong>, so that&rsquo;s colour-coded
+    below. Tap any row to find it on the map.
   </p>
 
   <!-- MAP -->
@@ -222,6 +224,7 @@
     <span><i class="key k-go"></i> Best for 12 (takes bookings)</span>
     <span><i class="key k-near"></i> Closest · small room</span>
     <span><i class="key k-warn"></i> Great food · seating tight</span>
+    <span><i class="key k-ask"></i> Seating unconfirmed · call ahead</span>
   </div>
 
   <!-- TABLE -->
@@ -250,13 +253,13 @@
   <!-- NOTES -->
   <div class="notes">
     <h3>Worth knowing</h3>
-    <p><b>Transit times</b> are careful estimates built around the Móricz Zsigmond körtér interchange (tram 17/61 from Szüret utca, then tram 6/47/49/19/41 or metro M4). Confirm exact departures for the 23rd in the <b>BudapestGO</b> app, since tram frequencies vary by time of day.</p>
-    <p><b>Sweet / savoury counts</b> are order-of-magnitude figures from each venue&rsquo;s current online menu (several publish menus as images). All six are solidly balanced: savoury runs to eggs benedict variants, Hungarian breakfasts &amp; bundáskenyér, omelettes, avocado toast, sandwiches and bagels; sweet covers American pancakes, French toast, and pastries/cakes.</p>
-    <p><b>Ratings</b> are Google&rsquo;s 5-point scale (already above your 4.6 bar); the /10 figure in grey is the normalised equivalent. <b>Hours on Thu 23 July:</b> all open by ~8:00 except Stika (8:30). Cafe Brunch &amp; Nicaragua add a 15% service charge, Cosy 13%.</p>
-    <p><b>Recommendation for a confirmed party of 12:</b> a Cafe Brunch location (Rakpart or the Buda-side Lánchíd) or Stika &mdash; all take reservations. Nicaragua-Bartók is closest but tight; use its larger sibling <b>Nicaragua Grande</b> (Vámház krt. 12, ~20 min). Treat Blueberry and Cosy as fallbacks given their seating limits.</p>
+    <p><b>Transit times</b> are careful estimates built around the Móricz Zsigmond körtér interchange (tram 17/61 from Szüret utca, then tram 6/47/49/19/41 or metro M4). Zileat sits on the Buda embankment (trams 19/41); the newer Pest finds cluster around Deák, the Basilica and Districts VI&ndash;VII. Confirm exact departures for the 23rd in the <b>BudapestGO</b> app, since tram frequencies vary by time of day.</p>
+    <p><b>Sweet / savoury counts</b> are order-of-magnitude figures from each venue&rsquo;s current online menu (several publish menus as images). Most are well balanced, with a couple of leans &mdash; Cookie Beacon skews sweet, Lion&rsquo;s Locker savoury. Across the list, savoury runs to eggs benedict variants, Hungarian breakfasts &amp; bundáskenyér, omelettes, avocado toast, sandwiches and bagels; sweet covers American pancakes, French toast, crêpes and pastries/cakes.</p>
+    <p><b>Ratings</b> sit on the familiar 5-point scale with a normalised /10 in grey. Most are Google; where a venue is better covered elsewhere the source is labelled in the count (TripAdvisor for Lion&rsquo;s Locker and Franziska; chain-wide Google for the Cafe Brunch branches). One spot &mdash; <b>Cookie Beacon</b> &mdash; has genuinely mixed scores (~4.7 on Mindtrip vs 4.2 on TripAdvisor), so treat it with caution. <b>Hours on Thu 23 July:</b> most open by ~8:00, Stika at 8:30. Service charges: Cafe Brunch branches +15%, Cosy +13%, Nicaragua +15%.</p>
+    <p><b>Recommendation for a confirmed party of 12:</b> the safe, bookable picks are the three <b>Cafe Brunch Budapest</b> branches (Rakpart and Buda-side Lánchíd, plus the Pest-side <b>Brunch Bistro</b> the latest scouting calls the safest group-logistics option) and <b>Stika</b> &mdash; all take reservations. On the Buda side, <b>Zileat</b> is the closest highly-rated spot and takes bookings, so reserve it early. <b>Blueberry</b> is excellent but you must contact them directly to arrange a group. <b>Cookie Beacon, Franziska and Lion&rsquo;s Locker</b> look strong on food but we couldn&rsquo;t confirm seating for twelve &mdash; call ahead before committing. Nicaragua-Bartók is closest of all but tight; use its larger sibling <b>Nicaragua Grande</b> (Vámház krt. 12, ~20 min). Treat <b>Cosy</b> as a fallback (book the whole terrace).</p>
   </div>
 
-  <footer>Compiled 11 June 2026 · ratings &amp; coordinates via Google Places · map © OpenStreetMap contributors</footer>
+  <footer>Compiled 11 June 2026 · updated with 23 July scouting notes · ratings via Google / TripAdvisor · coordinates via Google Places &amp; OpenStreetMap · map © OpenStreetMap contributors</footer>
 </div>
 
 <script>
@@ -269,69 +272,124 @@ const VENUES = [
     url:"https://nicaraguabudapest.hu/", linkText:"nicaraguabudapest.hu",
     lat:47.4806505, lng:19.0516652,
     mins:"~12", leg:"closest — tram 61 to Móricz +1 stop / walk",
-    rate:"4.8", ten:"9.6", cnt:"1,269",
+    rate:"4.8", ten:"9.6", cnt:"1,269 Google ratings",
     price:"$$", priceNote:"~3,500–5,500 HUF / main",
     sweet:4, sav:10,
     tag:"Closest · small room", tagCls:"near",
     seat:"Small room — reserve. Larger Nicaragua Grande (Vámház krt. 12, ~20 min) suits 12 better." },
 
   { n:2, cls:"go",
+    name:"Zileat Brunch & Bistro", addr:"Döbrentei u. 22, 1013 (Tabán, Buda)",
+    url:"https://www.google.com/maps/search/?api=1&query=Zileat+Brunch+Bistro+Budapest", linkText:"Google Maps",
+    lat:47.4916209, lng:19.0451591,
+    mins:"~20", leg:"tram 19/41 via Móricz along Buda bank to Döbrentei tér",
+    rate:"4.7", ten:"9.4", cnt:"1,296 Google · TA 4.7 (111) · FB 4.8 (19)",
+    price:"$$–$$$", priceNote:"~4,000–8,000 HUF pp",
+    sweet:3, sav:11,
+    tag:"Best for 12 · reserve early", tagCls:"go",
+    seat:"Closest of the new finds and highly rated; takes bookings — reserve well ahead for 12. Crêpes & pistachio French toast plus a full savoury board." },
+
+  { n:3, cls:"go",
     name:"Cafe Brunch Budapest — Rakpart", addr:"Belgrád rkp. 18, 1056",
     url:"https://www.cafebrunchbudapest.com/cafe-brunch-rakpart", linkText:"cafebrunchbudapest.com",
     lat:47.489154, lng:19.0540065,
     mins:"~22", leg:"tram 47/49 via Móricz to Fővám tér",
-    rate:"4.8", ten:"9.6", cnt:"654",
+    rate:"4.8", ten:"9.6", cnt:"654 Google ratings",
     price:"$$–$$$", priceNote:"~3,950–6,600 HUF / main · +15% svc",
     sweet:8, sav:20,
     tag:"Best for 12", tagCls:"go",
     seat:"Large, riverside; online group booking — strongest pick for twelve." },
 
-  { n:3, cls:"go",
+  { n:4, cls:"go",
     name:"Cafe Brunch Budapest — Lánchíd", addr:"Lánchíd u. 7, 1013 (Buda)",
     url:"https://www.cafebrunchbudapest.com/cafe-brunch-lanchid", linkText:"cafebrunchbudapest.com",
     lat:47.4971475, lng:19.0409888,
     mins:"~25", leg:"tram 19/41 along Buda bank to Clark Ádám tér",
-    rate:"4.9", ten:"9.8", cnt:"169",
+    rate:"4.9", ten:"9.8", cnt:"169 Google ratings",
     price:"$$–$$$", priceNote:"~3,950–6,600 HUF / main · +15% svc",
     sweet:8, sav:20,
     tag:"Best for 12", tagCls:"go",
     seat:"Newest branch, Buda side near the Chain Bridge; takes bookings." },
 
-  { n:4, cls:"go",
+  { n:5, cls:"go",
     name:"Stika", addr:"Dob u. 46/a, 1072",
     url:"https://stikabudapest.com/", linkText:"stikabudapest.com",
     lat:47.5006885, lng:19.0637161,
     mins:"~30", leg:"tram 6 via Móricz to Király u. + walk",
-    rate:"4.8", ten:"9.6", cnt:"9,363",
+    rate:"4.8", ten:"9.6", cnt:"9,363 Google ratings",
     price:"$$$", priceNote:"~4,400–6,600 HUF / main",
     sweet:5, sav:20,
     tag:"Best for 12", tagCls:"go",
     seat:"Reserve the 8–10am slot (up to 50% capacity). Widest selection; opens 8:30." },
 
-  { n:5, cls:"warn",
+  { n:6, cls:"warn",
     name:"Blueberry Brunch", addr:"Hercegprímás u. 17, 1051",
     url:"https://www.blueberrybrunch.com/", linkText:"blueberrybrunch.com",
     lat:47.50257, lng:19.0528987,
     mins:"~30", leg:"tram 47/49 to Deák + walk",
-    rate:"4.8", ten:"9.6", cnt:"8,498",
+    rate:"4.8", ten:"9.6", cnt:"8,498 Google · TA 4.7 (348)",
     price:"$$", priceNote:"~3,500–5,500 HUF / main",
     sweet:5, sav:12,
-    tag:"Seating tight", tagCls:"warn",
-    seat:"Excellent but no reservations + long queues — risky for 12. Arrive ~8:00." },
+    tag:"Contact for groups", tagCls:"warn",
+    seat:"Excellent but walk-ins queue; for 12 you must contact them ahead to arrange a group. Otherwise arrive ~8:00." },
 
-  { n:6, cls:"warn",
+  { n:7, cls:"ask",
+    name:"Cookie Beacon Brunch", addr:"Hercegprímás u. 15, 1051",
+    url:"https://www.google.com/maps/search/?api=1&query=Cookie+Beacon+Brunch+Hercegprimas+Budapest", linkText:"Google Maps",
+    lat:47.5022714, lng:19.0528557,
+    mins:"~30", leg:"tram 47/49 to Deák + walk (next door to Blueberry)",
+    rate:"4.7", ten:"9.4", cnt:"~15k Mindtrip · TA 4.2 — sources vary",
+    price:"$$–$$$", priceNote:"mid-range · ~4,000–6,000 HUF / main (est.)",
+    sweet:15, sav:11,
+    tag:"Seating unconfirmed · call ahead", tagCls:"ask",
+    seat:"Sweet-heavy (cookies, crème-brûlée French toast) plus shakshuka, Benedict, chicken & waffles. Group seating not confirmed — call ahead; ratings disagree across sources." },
+
+  { n:8, cls:"go",
+    name:"Cafe Brunch Budapest — Brunch Bistro", addr:"Bajcsy-Zsilinszky út 19/b, 1065",
+    url:"https://www.cafebrunchbudapest.com/", linkText:"cafebrunchbudapest.com",
+    lat:47.5018733, lng:19.0553419,
+    mins:"~32", leg:"M4 + M3 to Arany János u. / tram 47/49 to Deák + walk",
+    rate:"4.6", ten:"9.2", cnt:"17,000+ chain-wide (Google)",
+    price:"$$–$$$", priceNote:"~3,950–4,250 HUF / main · +15% svc",
+    sweet:8, sav:20,
+    tag:"Best for 12 · safest logistics", tagCls:"go",
+    seat:"Pest-side Cafe Brunch branch — the latest scouting calls it the safest group-logistics pick. Book the group online." },
+
+  { n:9, cls:"warn",
     name:"Cosy Café", addr:"Szondi u. 11, 1067",
     url:"https://cosycafe.hu/", linkText:"cosycafe.hu",
     lat:47.5085239, lng:19.0606462,
     mins:"~33", leg:"tram 6 via Móricz to Oktogon + walk",
-    rate:"4.8", ten:"9.6", cnt:"3,163",
+    rate:"4.8", ten:"9.6", cnt:"3,163 Google ratings",
     price:"$$", priceNote:"~3,500–5,000 HUF / main · +13% svc",
     sweet:5, sav:10,
     tag:"Seating tight", tagCls:"warn",
-    seat:"Small — 12-seat terrace; only works for 12 if you book the whole terrace." }
+    seat:"Small — 12-seat terrace; only works for 12 if you book the whole terrace." },
+
+  { n:10, cls:"ask",
+    name:"Franziska — Pest", addr:"Rumbach Sebestyén u. 3, 1075",
+    url:"https://www.google.com/maps/search/?api=1&query=Franziska+Pest+Rumbach+Sebestyen+Budapest", linkText:"Google Maps",
+    lat:47.4970272, lng:19.0600479,
+    mins:"~33", leg:"tram 47/49 to Deák + walk",
+    rate:"4.6", ten:"9.2", cnt:"63 TripAdvisor (small sample)",
+    price:"$$", priceNote:"≤ €30 pp (~11,700 HUF)",
+    sweet:5, sav:10,
+    tag:"Seating unconfirmed · call ahead", tagCls:"ask",
+    seat:"Fruit/granola & smoothie bowls, pancakes, English breakfast and savoury brunch plates. Small rating sample; group seating not confirmed — call ahead." },
+
+  { n:11, cls:"ask",
+    name:"Lion's Locker", addr:"Vasvári Pál u. 11, 1061",
+    url:"https://www.google.com/maps/search/?api=1&query=Lion's+Locker+Vasvari+Pal+Budapest", linkText:"Google Maps",
+    lat:47.5016197, lng:19.0602206,
+    mins:"~35", leg:"tram 6 via Móricz to Oktogon / Király u. + walk",
+    rate:"4.8", ten:"9.6", cnt:"~1,030 TripAdvisor ratings",
+    price:"$$", priceNote:"~3,600–4,900 HUF / main",
+    sweet:2, sav:10,
+    tag:"Seating unconfirmed · call ahead", tagCls:"ask",
+    seat:"Savoury-leaning (Eggs Benedict/Royal, Turkish eggs, bagels, English breakfast, burrito). Group seating not confirmed — call ahead." }
 ];
 
-const COLORS = { go:"#2E7D52", near:"#F4B400", warn:"#C2422B", start:"#171513" };
+const COLORS = { go:"#2E7D52", near:"#F4B400", warn:"#C2422B", ask:"#16486B", start:"#171513" };
 
 /* ---- Build table ---- */
 const tbody = document.querySelector("#tbl tbody");
@@ -347,7 +405,7 @@ VENUES.forEach((v, i) => {
       <a class="v-link" href="${v.url}" target="_blank" rel="noopener">${v.linkText} ↗</a>
     </td>
     <td><span class="mins">${v.mins}&nbsp;<small>min</small></span><span class="leg">${v.leg}</span></td>
-    <td><span class="rate">${v.rate}<span class="ten"> /5 · ${v.ten}/10</span><span class="cnt">${v.cnt} ratings</span></span></td>
+    <td><span class="rate">${v.rate}<span class="ten"> /5 · ${v.ten}/10</span><span class="cnt">${v.cnt}</span></span></td>
     <td><span class="price">${v.price}<small>${v.priceNote}</small></span></td>
     <td><span class="ss"><span class="sw">♥&nbsp;<b>${v.sweet}</b></span>&nbsp;/&nbsp;<span class="sa"><b>${v.sav}</b>&nbsp;◍</span></span></td>
     <td><span class="seat"><span class="tag tag-${v.tagCls}">${v.tag}</span>${v.seat}</span></td>`;
